@@ -1,0 +1,25 @@
+[package]
+name = "level"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust, zero-latency, click-through Wayland hardware OSD"
+license = "MIT"
+
+[dependencies]
+ab_glyph = "0.2"
+calloop = "0.14"
+calloop-wayland-source = "0.4"
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smithay-client-toolkit = { version = "0.21", default-features = false, features = ["calloop"] }
+tiny-skia = "0.12"
+toml = "1"
+wayland-client = "0.31"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
